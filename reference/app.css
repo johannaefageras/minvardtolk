@@ -1,0 +1,51 @@
+/* ===========================================================================
+   app.css – globala designtokens för Vårdtolken
+   ---------------------------------------------------------------------------
+   Estetiken är medvetet lugn, varm och högläsbar. Appen möter ofta oroliga
+   människor och känslig text – tryggt och tydligt går före slående. Färgerna
+   är dämpade och varma snarare än kliniskt blå/vita.
+   Byt typsnitten mot dina egna (du har egen font-CDN); här ligger systemnära
+   fallbacks så det renderar direkt.
+   =========================================================================== */
+
+:root {
+  /* Bakgrund och ytor */
+  --vt-bg:        #f6f2ec;   /* varm, ljus bakgrund */
+  --vt-bg-top:    #efe7db;   /* svag toning upptill */
+  --vt-surface:   #fffdf9;   /* kort/paneler */
+  --vt-border:    #e4dccf;
+
+  /* Text */
+  --vt-ink:       #2b2722;   /* huvudtext, mjuk svart */
+  --vt-ink-soft:  #6f675c;   /* sekundär text */
+
+  /* Accent – dämpad grön-blå, lugn snarare än larmande */
+  --vt-accent:       #3f7d6e;
+  --vt-accent-soft:  rgba(63, 125, 110, 0.18);
+  --vt-on-accent:    #ffffff;
+
+  /* Fel/varning */
+  --vt-error:       #9a3b2e;
+  --vt-error-soft:  #f6e4df;
+
+  /* Form */
+  --vt-radius: 16px;
+  --vt-shadow: 0 12px 40px -16px rgba(43, 39, 34, 0.25);
+
+  /* Typsnitt – byt mot dina egna */
+  --vt-font-display: 'GT Pressura', ui-serif, Georgia, serif;
+  --vt-font-body:    'GT Pressura', ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--vt-bg);
+  color: var(--vt-ink);
+  font-family: var(--vt-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
