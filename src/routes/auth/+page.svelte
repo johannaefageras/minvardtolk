@@ -242,7 +242,7 @@
     font-size: var(--size-small);
   }
 
-  /* --- Lugnt besked (salvia) – bekräftelse, inte ett fel --- */
+  /* --- Lugnt besked (koppar) – bekräftelse, inte ett fel --- */
   .notice {
     background: var(--calm-soft);
     color: var(--text);

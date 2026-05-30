@@ -90,7 +90,7 @@
 <div class="wrap">
   <header class="head">
     <p class="eyebrow">Vårdtolken</p>
-    <h1>Din text, i klarspråk</h1>
+    <h1>Din journal, i klarspråk</h1>
     <p class="lead">
       Klistra in en journalanteckning, ett provsvar eller en remiss. Vårdtolken
       förklarar orden – den bedömer aldrig dina värden och ger inga råd.
@@ -112,15 +112,15 @@
       <p><a href="/auth/samtycke">{data.needsRenewal ? 'Godkänn nya policyn' : 'Lämna samtycke'}</a></p>
     </div>
   {:else}
-    <section class="panel input-panel">
-      <label class="field-label" for="vardtext">
-        <span class="eyebrow">Din text</span>
-      </label>
+    <section class="panel composer">
+      <div class="composer-head">
+        <label class="eyebrow" for="vardtext">Din text</label>
+        <span class="ref count" aria-hidden="true">{text.length} tecken</span>
+      </div>
       <textarea
         id="vardtext"
         bind:value={text}
-        placeholder="Klistra in texten här…"
-        rows="8"
+        placeholder="Klistra in en journalanteckning, ett provsvar eller en remiss…"
         disabled={status === 'streaming'}
       ></textarea>
       <div class="actions">
@@ -188,11 +188,16 @@
     padding: var(--space-6) var(--space-4);
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
-  .head { margin-bottom: var(--space-2); }
-  .head h1 { margin-bottom: var(--space-3); }
+  .head h1 {
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    margin-bottom: var(--space-3);
+  }
+  /* .lead är ett <p> och ärver global margin-bottom (space-3) – för mycket dött
+     utrymme. Vi krymper den till en nätt andningsmarginal mot composern. */
+  .head .lead { font-size: 1.125rem; margin-bottom: var(--space-1); }
 
   .panel {
     background: var(--surface);
@@ -202,34 +207,50 @@
     padding: var(--space-4) var(--space-5);
   }
 
-  /* --- Inmatning --- */
-  .field-label { display: block; margin-bottom: var(--space-2); }
+  /* --- Inmatning: en lugn skrivyta, inte en ruta-i-ruta.
+     Textfältet är kantfritt och sitter direkt på panelen; fokus visas på hela
+     panelen via :focus-within. Två hårlinjer ramar in själva skrivytan. --- */
+  .composer {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .composer-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .count { color: var(--faint); font-variant-numeric: tabular-nums; }
+
   textarea {
+    display: block;
     width: 100%;
-    resize: vertical;
+    resize: none;
+    min-height: 10rem;
+    margin: var(--space-3) 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
     font-family: var(--font-text);
     font-size: var(--size-body);
-    line-height: 1.6;
+    line-height: var(--leading-body);
     color: var(--ink);
-    background: var(--surface-2);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-sm);
-    padding: var(--space-3);
-    transition: border-color 0.15s, box-shadow 0.15s;
   }
+  /* Den globala :focus-visible-regeln (app.css) lägger en ljusgloria på alla
+     fokuserbara element. På skrivytan vill vi inte ha den inre ramen. */
+  textarea:focus { outline: none; box-shadow: none; }
   textarea::placeholder { color: var(--faint); }
-  textarea:focus {
-    outline: none;
-    border-color: var(--accent-strong);
-    box-shadow: var(--focus-ring);
-  }
+  textarea:disabled { color: var(--muted); cursor: not-allowed; }
 
   .actions {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--hairline);
   }
   .hint { color: var(--muted); }
 
@@ -263,6 +284,7 @@
     font-size: var(--size-body);
     line-height: var(--leading-body);
     color: var(--text);
+    overflow-wrap: anywhere;
     white-space: pre-wrap;
   }
   /* Blinkande markör medan svaret strömmar in */
@@ -332,5 +354,16 @@
     border-color: var(--error);
     color: var(--error);
     font-size: var(--size-small);
+  }
+
+  @media (max-width: 560px) {
+    .wrap { padding: var(--space-5) var(--space-3); }
+    .panel, .composer { padding: var(--space-3); }
+    .actions {
+      align-items: stretch;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .submit { width: 100%; }
   }
 </style>

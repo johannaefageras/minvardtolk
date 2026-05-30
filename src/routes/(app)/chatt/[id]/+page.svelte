@@ -214,8 +214,11 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    min-height: 100dvh;
+    height: 100%;
+    min-height: 0;
   }
+
+  .bar, .context, .composer { flex-shrink: 0; }
 
   .bar {
     display: flex;
@@ -238,6 +241,7 @@
     border-radius: var(--radius);
     padding: var(--space-3) var(--space-4);
   }
+  .context[open] { max-height: min(40dvh, 18rem); overflow-y: auto; }
   .context summary {
     display: flex;
     align-items: baseline;
@@ -291,6 +295,7 @@
   /* --- Tråd --- */
   .thread {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -309,6 +314,7 @@
     font-size: var(--size-body);
     line-height: var(--leading-body);
     color: var(--text);
+    overflow-wrap: anywhere;
     white-space: pre-wrap;
   }
   .msg--user .msg-body { color: var(--ink); }
@@ -331,8 +337,6 @@
     align-items: flex-end;
     border-top: 1px solid var(--hairline);
     padding-top: var(--space-3);
-    position: sticky;
-    bottom: 0;
     background: var(--bg);
   }
   textarea {

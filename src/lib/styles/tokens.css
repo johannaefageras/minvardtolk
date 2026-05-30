@@ -11,54 +11,87 @@
      Edict Text, gott radavstånd, nästan ingen ornamentik, accent sparsamt.
 
    Färgsemantik:
-     terrakotta = värme/handling · salvia = lugn/trygghet · bläck-på-papper = allt annat
+     ljus terrakotta = värme/handling · djup koppar = lugn/trygghet · bläck-på-papper = allt annat
+     Två varma register i samma familj: den ljusa terrakottan ropar (handling),
+     den djupa kopparn vilar (trygghet). De ska gå att skilja åt vid en blick.
    =========================================================================== */
 
-@import './typography.css';
+@import './icons.css';
+@import './fonts.css';
 
 :root {
   /* --- Papper / ytor ------------------------------------------------------ */
-  --bg:          #e7e3d8;   /* appbakgrund (lätt nedtonat papper) */
-  --surface:     #f4f1e9;   /* paneler/kort */
-  --surface-2:   #efece4;   /* svagt nedsänkt yta, resurslistor m.m. */
-  --hairline:    #ddd7c9;   /* tunna linjer */
-  --hairline-ink:#1f1d18;   /* kraftig redaktionell regel */
+  --bg: #e7e3d8; /* appbakgrund (lätt nedtonat papper) */
+  --surface: #f4f1e9; /* paneler/kort */
+  --surface-2: #efece4; /* svagt nedsänkt yta, resurslistor m.m. */
+  --hairline: #ddd7c9; /* tunna linjer */
+  --hairline-ink: #1f1d18; /* kraftig redaktionell regel */
 
   /* --- Bläck / text ------------------------------------------------------- */
-  --ink:         #1f1d18;   /* rubriker */
-  --text:        #2a2823;   /* brödtext */
-  --muted:       #8d887b;   /* eyebrows, kolofon, sekundärt */
-  --faint:       #b3ab97;   /* platshållare, ornament */
+  --ink: #1f1d18; /* rubriker */
+  --text: #2a2823; /* brödtext */
+  --muted: #8d887b; /* eyebrows, kolofon, sekundärt */
+  --faint: #b3ab97; /* platshållare, ornament */
 
   /* --- Accent: terrakotta (värme/handling) -------------------------------- */
-  --accent:        #de8466; /* fyllning, dekoration, ljus hover */
+  --accent: #de8466; /* fyllning, dekoration, ljus hover */
   --accent-strong: #b86c50; /* kantlinjer, hover, fält */
-  --accent-ink:    #af5d43; /* accent-TEXT och länkar – klarar AA mot papper */
-  --accent-soft:   rgba(222, 132, 102, 0.16);
-  --on-accent:     #fbf7ef; /* text på fylld accent */
+  --accent-ink: #af5d43; /* accent-TEXT och länkar – klarar AA mot papper */
+  --accent-soft: rgba(222, 132, 102, 0.16);
+  --on-accent: #fbf7ef; /* text på fylld accent */
 
-  /* --- Salvia: endast lugnt/trygghetsläge --------------------------------- */
-  --calm:        #84996b;
-  --calm-ink:    #5f7048;   /* salvia-text, mörk nog för läsbarhet */
-  --calm-soft:   rgba(132, 153, 107, 0.16);
+  /* --- Koppar: endast lugnt/trygghetsläge --------------------------------- */
+  /* Djupare och brunare än accenten ovan så att trygghetsytor (chattsvar,
+     besked, säkerhetspaneler) läses som ett eget, vilande register. */
+  --calm: #a9714a; /* fyllning/kant i trygghetsläge */
+  --calm-ink: #7c4a2b; /* koppar-text, klarar AA mot papper */
+  --calm-soft: rgba(169, 113, 74, 0.16);
 
   /* --- Fel/varning (formulärfel, inte medicinsk semantik) ----------------- */
-  --error:       #9a3b2e;
-  --error-soft:  #f4e3de;
+  --error: #9a3b2e;
+  --error-soft: #f4e3de;
 
   /* --- Fokus (tillgänglighet) -------------------------------------------- */
-  --focus:       #af5d43;
-  --focus-ring:  0 0 0 3px rgba(175, 93, 67, 0.35);
+  --focus: #af5d43;
+  --focus-ring: 0 0 0 3px rgba(175, 93, 67, 0.35);
+
+  /* -------------------------------------------------------------------------
+     Typsnittsroller – fyra röster.
+     - display: Edict Display, stora rubriker och mastheads (400–500 display,
+       500–700 rubriker). Hög kontrast, redaktionell.
+     - text:    Edict Text, brödtext optimerad för läsning. Standard 400;
+       300–350 endast för stora ingresser. Tunna vikter ska inte bära brödtext
+       i en hälsoapp med oroliga och lågseende läsare.
+     - label:   GT Pressura, ordetiketter/eyebrows ("Innehåll", sektioner).
+     - mono:    GT Pressura Mono, allt som liknar en dokumentreferens – datum,
+       fråge-/ärendenummer, kolofon, siffror. Ger en lugn journal-känsla.
+     ------------------------------------------------------------------------- */
+  --font-display: 'Edict Display', Georgia, 'Times New Roman', serif;
+  --font-text: 'Edict Text', Georgia, 'Times New Roman', serif;
+  --font-label: 'GT Pressura', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'GT Pressura Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* --- Typsnittsstorlekar ----------------------------------------------------------- */
+
+  --text-thin: 100;
+  --text-light: 300;
+  --text-text: 350;
+  --text-regular: 400;
+  --text-book: 450;
+  --text-medium: 500;
+  --text-bold: 700;
+  --text-black: 900;
 
   /* --- Typskala ----------------------------------------------------------- */
+
   --size-display: clamp(2.75rem, 6vw, 4.5rem); /* masthead */
-  --size-h1:      clamp(2rem, 4vw, 3rem);
-  --size-h2:      1.5rem;
-  --size-h3:      1.1875rem;
-  --size-lead:    1.25rem;     /* ingress, Edict Text 350 */
-  --size-body:    1.0625rem;   /* 17px brödtext */
-  --size-small:   0.9375rem;
-  --size-label:   0.6875rem;   /* eyebrow/mono, versaler + spärrning */
+  --size-h1: clamp(2rem, 4vw, 3rem);
+  --size-h2: 1.5rem;
+  --size-h3: 1.1875rem;
+  --size-lead: 1.25rem; /* ingress, Edict Text 350 */
+  --size-body: 1.0625rem; /* 17px brödtext */
+  --size-small: 0.9375rem;
+  --size-label: 0.6875rem; /* eyebrow/mono, versaler + spärrning */
 
   --leading-body: 1.7;
   --leading-tight: 1.2;
@@ -72,11 +105,11 @@
   --space-5: 2.5rem;
   --space-6: 4rem;
 
-  --radius:    14px;
+  --radius: 8px;
   --radius-sm: 4px;
-  --maxw:      62rem;
-  --measure:   34rem;   /* läsbredd för brödtext (~65 tecken) */
+  --maxw: 62rem;
+  --measure: 34rem; /* läsbredd för brödtext (~65 tecken) */
 
-  --shadow:    0 18px 50px -22px rgba(31, 29, 24, 0.30);
+  --shadow: 0 18px 50px -22px rgba(31, 29, 24, 0.3);
   --shadow-sm: 0 8px 24px -16px rgba(31, 29, 24, 0.25);
 }

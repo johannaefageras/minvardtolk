@@ -62,14 +62,20 @@
 
 <style>
   .wrap {
-    max-width: 44rem;
+    max-width: 46rem;
     margin: 0 auto;
     padding: var(--space-6) var(--space-4);
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
-  .head h1 { margin-bottom: var(--space-3); }
+  .head h1 {
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    margin-bottom: var(--space-3);
+  }
+  /* Samma lugna huvud som översättningsvyn: h1 nedtonad från den globala
+     redaktionella skalan, ingressen krympt till en nätt andningsmarginal. */
+  .head .lead { font-size: 1.125rem; margin-bottom: var(--space-1); }
 
   .panel {
     background: var(--surface);
@@ -132,5 +138,10 @@
     font-size: var(--size-label);
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+
+  @media (max-width: 560px) {
+    .wrap { padding: var(--space-5) var(--space-3); }
+    .panel { padding: var(--space-3); }
   }
 </style>

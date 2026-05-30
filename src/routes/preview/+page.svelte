@@ -22,16 +22,16 @@
     { name: '--accent-strong', hex: '#b86c50', role: 'kant/hover', note: 'ej liten text' },
     { name: '--accent-ink', hex: '#af5d43', role: 'accent-text/länk', note: 'AA mot papper' }
   ];
-  const sage: Swatch[] = [
-    { name: '--calm', hex: '#84996b', role: 'lugnt läge', note: 'ej liten text' },
-    { name: '--calm-ink', hex: '#5f7048', role: 'salvia-text', note: 'AA mot papper' }
+  const copper: Swatch[] = [
+    { name: '--calm', hex: '#a9714a', role: 'lugnt läge', note: 'ej liten text' },
+    { name: '--calm-ink', hex: '#7c4a2b', role: 'koppar-text', note: 'AA mot papper' }
   ];
 
   const groups: [string, Swatch[]][] = [
     ['Papper', paper],
     ['Bläck', ink],
     ['Terrakotta · värme', terra],
-    ['Salvia · trygghet', sage]
+    ['Koppar · trygghet', copper]
   ];
 </script>
 
@@ -173,7 +173,7 @@
         </div>
       </div>
 
-      <!-- Trygghetsläge (salvia) -->
+      <!-- Trygghetsläge (koppar) -->
       <div class="panel safety-panel">
         <p class="eyebrow safety-label">Lugnt läge</p>
         <p class="safety-h">
@@ -341,7 +341,7 @@
     padding-top: var(--space-2);
   }
 
-  /* --- Trygghetspanel (salvia) --- */
+  /* --- Trygghetspanel (koppar) --- */
   .safety-panel { border-color: var(--calm-soft); background: var(--surface); }
   .safety-label { color: var(--calm-ink); display: block; margin-bottom: var(--space-3); }
   .safety-h {

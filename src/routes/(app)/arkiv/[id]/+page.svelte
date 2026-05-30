@@ -91,6 +91,7 @@
     font-size: var(--size-body);
     line-height: var(--leading-body);
     color: var(--text);
+    overflow-wrap: anywhere;
     white-space: pre-wrap;
   }
 
@@ -109,6 +110,7 @@
     font-size: var(--size-small);
     line-height: 1.6;
     color: var(--muted);
+    overflow-wrap: anywhere;
     white-space: pre-wrap;
   }
 

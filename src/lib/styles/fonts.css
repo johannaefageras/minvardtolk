@@ -1,0 +1,505 @@
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-Thin.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-Thin.woff') format('woff'),
+    url('/fonts/EdictDisplay-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-ThinItalic.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-ThinItalic.woff') format('woff'),
+    url('/fonts/EdictDisplay-ThinItalic.ttf') format('truetype');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-Light.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-Light.woff') format('woff'),
+    url('/fonts/EdictDisplay-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-LightItalic.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-LightItalic.woff') format('woff'),
+    url('/fonts/EdictDisplay-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-Regular.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-Regular.woff') format('woff'),
+    url('/fonts/EdictDisplay-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-RegularItalic.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-RegularItalic.woff') format('woff'),
+    url('/fonts/EdictDisplay-RegularItalic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-Medium.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-Medium.woff') format('woff'),
+    url('/fonts/EdictDisplay-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-MediumItalic.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-MediumItalic.woff') format('woff'),
+    url('/fonts/EdictDisplay-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-Bold.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-Bold.woff') format('woff'),
+    url('/fonts/EdictDisplay-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-BoldItalic.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-BoldItalic.woff') format('woff'),
+    url('/fonts/EdictDisplay-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-Thin.woff2') format('woff2'),
+    url('/fonts/EdictText-Thin.woff') format('woff'),
+    url('/fonts/EdictText-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-ThinItalic.woff2') format('woff2'),
+    url('/fonts/EdictText-ThinItalic.woff') format('woff'),
+    url('/fonts/EdictText-ThinItalic.ttf') format('truetype');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-Light.woff2') format('woff2'),
+    url('/fonts/EdictText-Light.woff') format('woff'),
+    url('/fonts/EdictText-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-LightItalic.woff2') format('woff2'),
+    url('/fonts/EdictText-LightItalic.woff') format('woff'),
+    url('/fonts/EdictText-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-Regular.woff2') format('woff2'),
+    url('/fonts/EdictText-Regular.woff') format('woff'),
+    url('/fonts/EdictText-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-RegularItalic.woff2') format('woff2'),
+    url('/fonts/EdictText-RegularItalic.woff') format('woff'),
+    url('/fonts/EdictText-RegularItalic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-Book.woff2') format('woff2'),
+    url('/fonts/EdictText-Book.woff') format('woff'),
+    url('/fonts/EdictText-Book.ttf') format('truetype');
+  font-weight: 450;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-BookItalic.woff2') format('woff2'),
+    url('/fonts/EdictText-BookItalic.woff') format('woff'),
+    url('/fonts/EdictText-BookItalic.ttf') format('truetype');
+  font-weight: 450;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-Medium.woff2') format('woff2'),
+    url('/fonts/EdictText-Medium.woff') format('woff'),
+    url('/fonts/EdictText-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-MediumItalic.woff2') format('woff2'),
+    url('/fonts/EdictText-MediumItalic.woff') format('woff'),
+    url('/fonts/EdictText-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-Bold.woff2') format('woff2'),
+    url('/fonts/EdictText-Bold.woff') format('woff'),
+    url('/fonts/EdictText-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Text';
+  src:
+    url('/fonts/EdictText-BoldItalic.woff2') format('woff2'),
+    url('/fonts/EdictText-BoldItalic.woff') format('woff'),
+    url('/fonts/EdictText-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-Light.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-Light.woff') format('woff'),
+    url('/fonts/GTPressuraMono-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-LightItalic.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-LightItalic.woff') format('woff'),
+    url('/fonts/GTPressuraMono-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-Text.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-Text.woff') format('woff'),
+    url('/fonts/GTPressuraMono-Text.ttf') format('truetype');
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-TextItalic.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-TextItalic.woff') format('woff'),
+    url('/fonts/GTPressuraMono-TextItalic.ttf') format('truetype');
+  font-weight: 350;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-Regular.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-Regular.woff') format('woff'),
+    url('/fonts/GTPressuraMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-RegularItalic.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-RegularItalic.woff') format('woff'),
+    url('/fonts/GTPressuraMono-RegularItalic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-Medium.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-Medium.woff') format('woff'),
+    url('/fonts/GTPressuraMono-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-MediumItalic.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-MediumItalic.woff') format('woff'),
+    url('/fonts/GTPressuraMono-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-Bold.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-Bold.woff') format('woff'),
+    url('/fonts/GTPressuraMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-BoldItalic.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-BoldItalic.woff') format('woff'),
+    url('/fonts/GTPressuraMono-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-Black.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-Black.woff') format('woff'),
+    url('/fonts/GTPressuraMono-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura Mono';
+  src:
+    url('/fonts/GTPressuraMono-BlackItalic.woff2') format('woff2'),
+    url('/fonts/GTPressuraMono-BlackItalic.woff') format('woff'),
+    url('/fonts/GTPressuraMono-BlackItalic.ttf') format('truetype');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-Light.woff2') format('woff2'),
+    url('/fonts/GTPressura-Light.woff') format('woff'),
+    url('/fonts/GTPressura-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-LightItalic.woff2') format('woff2'),
+    url('/fonts/GTPressura-LightItalic.woff') format('woff'),
+    url('/fonts/GTPressura-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-Text.woff2') format('woff2'),
+    url('/fonts/GTPressura-Text.woff') format('woff'),
+    url('/fonts/GTPressura-Text.ttf') format('truetype');
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-TextItalic.woff2') format('woff2'),
+    url('/fonts/GTPressura-TextItalic.woff') format('woff'),
+    url('/fonts/GTPressura-TextItalic.ttf') format('truetype');
+  font-weight: 350;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-Regular.woff2') format('woff2'),
+    url('/fonts/GTPressura-Regular.woff') format('woff'),
+    url('/fonts/GTPressura-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-RegularItalic.woff2') format('woff2'),
+    url('/fonts/GTPressura-RegularItalic.woff') format('woff'),
+    url('/fonts/GTPressura-RegularItalic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-Medium.woff2') format('woff2'),
+    url('/fonts/GTPressura-Medium.woff') format('woff'),
+    url('/fonts/GTPressura-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-MediumItalic.woff2') format('woff2'),
+    url('/fonts/GTPressura-MediumItalic.woff') format('woff'),
+    url('/fonts/GTPressura-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-Bold.woff2') format('woff2'),
+    url('/fonts/GTPressura-Bold.woff') format('woff'),
+    url('/fonts/GTPressura-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-BoldItalic.woff2') format('woff2'),
+    url('/fonts/GTPressura-BoldItalic.woff') format('woff'),
+    url('/fonts/GTPressura-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-Black.woff2') format('woff2'),
+    url('/fonts/GTPressura-Black.woff') format('woff'),
+    url('/fonts/GTPressura-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Pressura';
+  src:
+    url('/fonts/GTPressura-BlackItalic.woff2') format('woff2'),
+    url('/fonts/GTPressura-BlackItalic.woff') format('woff'),
+    url('/fonts/GTPressura-BlackItalic.ttf') format('truetype');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}

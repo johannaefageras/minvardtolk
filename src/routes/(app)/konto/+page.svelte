@@ -71,9 +71,10 @@
         <span class="ref field-label">Vilket pronomen ska vi använda?</span>
         <select name="pronoun" value={data.pronoun ?? ''}>
           <option value="">Inget angivet</option>
-          <option value="hon">hon</option>
-          <option value="han">han</option>
-          <option value="hen">hen</option>
+          <option value="hon">Hon / Henne</option>
+          <option value="han">Han / Honom</option>
+          <option value="hen">Hen / Henom</option>
+          <option value="annat">Annat</option>
         </select>
       </label>
       {#if form && 'profileError' in form && form.profileError}

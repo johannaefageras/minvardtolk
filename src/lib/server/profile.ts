@@ -8,7 +8,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-export const ALLOWED_PRONOUNS = ['hon', 'han', 'hen'] as const;
+export const ALLOWED_PRONOUNS = ['hon', 'han', 'hen', 'annat'] as const;
 export type Pronoun = (typeof ALLOWED_PRONOUNS)[number];
 
 const MAX_DISPLAY_NAME = 80;
