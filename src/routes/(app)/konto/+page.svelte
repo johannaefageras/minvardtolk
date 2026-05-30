@@ -40,11 +40,11 @@
 
 <div class="wrap">
   <header class="head">
-    <p class="eyebrow">Konto</p>
+    <p class="eyebrow">Vårdtolken</p>
     <h1>Ditt konto</h1>
   </header>
 
-  {#if form && 'ok' in form && form.ok}
+  {#if form && 'ok' in form && (form.ok === 'consentRenewed' || form.ok === 'consentWithdrawn')}
     <div class="panel ok" role="status">
       {#if form.ok === 'consentRenewed'}Ditt samtycke är förnyat.{/if}
       {#if form.ok === 'consentWithdrawn'}Ditt samtycke är återkallat. Vårdtolken behandlar
@@ -53,12 +53,70 @@
     </div>
   {/if}
 
-  <!-- Inloggning ----------------------------------------------------------- -->
+  <!-- Profil --------------------------------------------------------------- -->
   <section class="panel">
-    <p class="eyebrow section-label">Inloggad som</p>
+    <p class="eyebrow section-label">Profil</p>
+    <form method="POST" action="?/updateProfile" use:enhance>
+      <label class="field">
+        <span class="ref field-label">Vad vill du bli kallad?</span>
+        <input
+          type="text"
+          name="display_name"
+          maxlength="80"
+          autocomplete="nickname"
+          value={data.displayName ?? ''}
+        />
+      </label>
+      <label class="field">
+        <span class="ref field-label">Vilket pronomen ska vi använda?</span>
+        <select name="pronoun" value={data.pronoun ?? ''}>
+          <option value="">Inget angivet</option>
+          <option value="hon">hon</option>
+          <option value="han">han</option>
+          <option value="hen">hen</option>
+        </select>
+      </label>
+      {#if form && 'profileError' in form && form.profileError}
+        <p class="inline-error" role="alert">{form.profileError}</p>
+      {/if}
+      {#if form && 'ok' in form && form.ok === 'profileSaved'}
+        <p class="saved-note" role="status">Sparat.</p>
+      {/if}
+      <button class="btn btn--accent" type="submit">Spara</button>
+    </form>
+  </section>
+
+  <!-- Kontoinställningar --------------------------------------------------- -->
+  <section class="panel">
+    <p class="eyebrow section-label">Kontoinställningar</p>
+    <p class="ref field-label">Inloggad som</p>
     <p class="email">{data.email}</p>
+
+    <form method="POST" action="?/changePassword" use:enhance>
+      <p class="ref field-label pw-heading">Byt lösenord</p>
+      <label class="field">
+        <span class="ref field-label">Nuvarande lösenord</span>
+        <input type="password" name="current_password" autocomplete="current-password" />
+      </label>
+      <label class="field">
+        <span class="ref field-label">Nytt lösenord</span>
+        <input type="password" name="new_password" autocomplete="new-password" />
+      </label>
+      <label class="field">
+        <span class="ref field-label">Bekräfta nytt lösenord</span>
+        <input type="password" name="confirm_password" autocomplete="new-password" />
+      </label>
+      {#if form && 'passwordError' in form && form.passwordError}
+        <p class="inline-error" role="alert">{form.passwordError}</p>
+      {/if}
+      {#if form && 'ok' in form && form.ok === 'passwordChanged'}
+        <p class="saved-note" role="status">Lösenordet är ändrat.</p>
+      {/if}
+      <button class="btn btn--ghost" type="submit">Byt lösenord</button>
+    </form>
+
     <form method="POST" action="?/signOut" use:enhance>
-      <button class="btn btn--ghost" type="submit">Logga ut</button>
+      <button class="btn btn--ghost signout" type="submit">Logga ut</button>
     </form>
   </section>
 
@@ -107,6 +165,10 @@
         <button class="btn btn--accent" type="submit">Lämna samtycke</button>
       </form>
     {/if}
+
+    <p class="policy-link">
+      <a href="/integritetspolicy">Läs integritetspolicyn →</a>
+    </p>
   </section>
 
   <!-- Radera konto --------------------------------------------------------- -->
@@ -145,15 +207,19 @@
 
 <style>
   .wrap {
-    max-width: 40rem;
+    max-width: 46rem;
     margin: 0 auto;
     padding: var(--space-6) var(--space-4);
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
-  .head { margin-bottom: var(--space-2); }
+  /* Samma lugna huvud som de andra vyerna: h1 nedtonad från den globala
+     redaktionella skalan. Inget lead här, så en nätt bottenmarginal på
+     huvudet håller avståndet till första panelen i linje med övriga sidor. */
+  .head { margin-bottom: var(--space-1); }
+  .head h1 { font-size: clamp(1.5rem, 3vw, 1.875rem); }
 
   .panel {
     background: var(--surface);
@@ -168,7 +234,47 @@
     font-family: var(--font-text);
     font-size: var(--size-lead);
     color: var(--ink);
+    overflow-wrap: anywhere;
     margin: 0 0 var(--space-3);
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+  }
+  .field-label { color: var(--muted); }
+  .field input,
+  .field select {
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--ink);
+    max-width: 22rem;
+  }
+  .field input:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--accent-strong);
+    box-shadow: var(--focus-ring);
+  }
+  .pw-heading { margin-top: var(--space-4); }
+  .signout { margin-top: var(--space-3); }
+  .saved-note {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-text);
+    font-size: var(--size-small);
+    color: var(--calm-ink);
+  }
+  .policy-link {
+    margin: var(--space-3) 0 0;
+    font-family: var(--font-label);
+    font-size: var(--size-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
   }
 
   .status {
