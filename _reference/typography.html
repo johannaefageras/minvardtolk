@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Spectral:ital,wght@0,300;0,400;0,600;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#dedacd;font-family:"Libre Franklin",system-ui,sans-serif;padding:30px 26px 80px;color:#222;}
+  .head{max-width:1340px;margin:0 auto 24px;}
+  .head h1{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px;color:#5b574c;}
+  .head p{margin:0;font-size:17px;max-width:780px;color:#3a382f;line-height:1.5;}
+  .grid{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{background:#f4efe3;color:#1f1c16;border-radius:3px;overflow:hidden;cursor:pointer;transition:.15s;border:1px solid #d8d0bf;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.2);}
+  .card.selected{outline:3px solid #9c3a26;outline-offset:-3px;}
+  .tag{background:#ebe4d4;color:#8a8170;display:flex;flex-direction:column;gap:2px;padding:10px 18px;border-bottom:1px solid #d8d0bf;}
+  .tag .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;}
+  .tag .f{font-size:10px;letter-spacing:.04em;color:#a59c89;}
+  .stage{padding:34px 30px 38px;}
+  .label{font-family:"Libre Franklin",sans-serif;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:#9c3a26;font-weight:600;text-align:center;margin-bottom:18px;}
+  .q{font-size:25px;line-height:1.32;text-align:center;margin:0 0 22px;}
+  .a{font-size:15px;line-height:1.72;}
+  .name{font-family:"Libre Franklin",sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#9c3a26;margin-top:18px;text-align:right;}
+  .foot{padding:13px 18px 16px;background:#ebe4d4;border-top:1px solid #d8d0bf;font-size:12.5px;line-height:1.45;color:#6f6a5d;}
+
+  /* T1 */
+  .t1 .q{font-family:"Playfair Display",serif;font-weight:500;font-style:italic;}
+  .t1 .a{font-family:Spectral,serif;font-weight:300;}
+  /* T2 */
+  .t2 .q{font-family:Fraunces,serif;font-weight:400;font-style:italic;font-optical-sizing:auto;}
+  .t2 .a{font-family:Newsreader,serif;font-weight:400;}
+  /* T3 */
+  .t3 .q{font-family:"Libre Caslon Display",serif;font-weight:400;}
+  .t3 .a{font-family:"Libre Caslon Text",serif;font-weight:400;}
+  @media(max-width:980px){.grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>Typography · tre serif-par</h1>
+    <p>Allt i varm gräddvit. Rubriker/frågor i en display-serif, brödtext i en läsbar serif, etiketter i en liten grotesk. Vilken röst ska <em>själva typografin</em> tala med?</p>
+  </div>
+  <div class="grid">
+
+    <div class="card t1" data-choice="t1" onclick="toggleSelect(this)">
+      <div class="tag"><span class="k">T1 — Klassisk didone</span><span class="f">Playfair Display · Spectral</span></div>
+      <div class="stage">
+        <div class="label">Nummer ett · fråga 0001</div>
+        <div class="q">”Hur kokar man ägg?”</div>
+        <div class="a">Man frågar ej om ägget, utan om tiden; ty vattnet sjuder likt en hand som väntar, och därunder ligger det vita löftet om ett gulnat hjärta — sex minuters mörker, och se: det stelnar.</div>
+        <div class="name">— Oraklet</div>
+      </div>
+      <div class="foot"><b>Hög kontrast, elegant, lite kylig.</b> Tunna hårstreck, dramatiska rubriker. Mode- och tidskriftsklassiker.</div>
+    </div>
+
+    <div class="card t2" data-choice="t2" onclick="toggleSelect(this)">
+      <div class="tag"><span class="k">T2 — Karaktärsfull</span><span class="f">Fraunces · Newsreader</span></div>
+      <div class="stage">
+        <div class="label">Nummer ett · fråga 0001</div>
+        <div class="q">”Hur kokar man ägg?”</div>
+        <div class="a">Man frågar ej om ägget, utan om tiden; ty vattnet sjuder likt en hand som väntar, och därunder ligger det vita löftet om ett gulnat hjärta — sex minuters mörker, och se: det stelnar.</div>
+        <div class="name">— Oraklet</div>
+      </div>
+      <div class="foot"><b>Varm, egensinnig, samtida.</b> Mjuka ”wonky” detaljer, lite indie-litterär. Mänskligare och mindre stel.</div>
+    </div>
+
+    <div class="card t3" data-choice="t3" onclick="toggleSelect(this)">
+      <div class="tag"><span class="k">T3 — Klassisk Caslon</span><span class="f">Libre Caslon · Display + Text</span></div>
+      <div class="stage">
+        <div class="label">Nummer ett · fråga 0001</div>
+        <div class="q">”Hur kokar man ägg?”</div>
+        <div class="a">Man frågar ej om ägget, utan om tiden; ty vattnet sjuder likt en hand som väntar, och därunder ligger det vita löftet om ett gulnat hjärta — sex minuters mörker, och se: det stelnar.</div>
+        <div class="name">— Oraklet</div>
+      </div>
+      <div class="foot"><b>Traditionell, boklig, trygg.</b> Den engelska bokens serif. Tidlöst förlag snarare än modemagasin.</div>
+    </div>
+
+  </div>
+</body>
+</html>

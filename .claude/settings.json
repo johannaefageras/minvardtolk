@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/johfa/.claude/plugins/cache/claude-plugins-official/superpowers/5.1.0/skills/subagent-driven-development/**)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(node -e \"const p = require\\('/Users/johfa/Projects/Sites/minvardtolk/node_modules/@sveltejs/vite-plugin-svelte/package.json'\\); console.log\\(p.version\\); console.log\\(Object.keys\\(p.exports||{}\\).slice\\(0,10\\)\\)\")",
+      "Bash(node -e \"import\\('/Users/johfa/Projects/Sites/minvardtolk/node_modules/@sveltejs/vite-plugin-svelte/src/index.js'\\).then\\(m => console.log\\(Object.keys\\(m\\)\\)\\)\")",
+      "Bash(node --input-type=module -e \"import m from '/Users/johfa/Projects/Sites/minvardtolk/node_modules/@sveltejs/vite-plugin-svelte/src/index.js'; console.log\\(Object.keys\\(m\\)\\)\")",
+      "Bash(node --input-type=module -e \"import { sveltekit } from '/Users/johfa/Projects/Sites/minvardtolk/node_modules/@sveltejs/kit/vite.js'; console.log\\(typeof sveltekit\\)\")",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}

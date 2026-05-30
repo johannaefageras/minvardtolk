@@ -64,17 +64,25 @@
 4. Hantera frågan om tredje parts data (någon klistrar in annans/barns journal).
 5. Rutin för personuppgiftsincident (anmälan till IMY inom 72h).
 6. Bestämma vem som står som personuppgiftsansvarig.
-7. Rate limiting / missbruksskydd på AI-endpointerna (kostnad + säkerhet).
+7. ~~Rate limiting / missbruksskydd på AI-endpointerna (kostnad + säkerhet).~~
+   KLART per användare (`src/lib/server/rate-limit.ts`, enhetstestad). OBS: i
+   minnet → gäller per instans. Byt till delat lager (Redis/Postgres) före
+   horisontell skalning.
 
 ## Test & kvalitet
 
 1. Köra prompternas testfall (de vi listade i båda promptdokumenten).
+   Regressionssvit byggd: `npm run test:prompts` (evals/prompts/, kör de riktiga
+   prompterna mot fallen och bedömer invarianterna med en domarmodell). Hoppas
+   över utan riktig nyckel. KVAR: köra den skarpt med en `sk-ant-`-nyckel och
+   spara resultaten – särskilt provsvarsgränsen och krislotsningen (1177/112),
+   som dessutom bör granskas av någon med vårdbakgrund.
 2. Testa RLS-policyerna på riktigt — verifiera att ingen kan nå annans data.
 3. Testa hela samtyckesgrinden (att 403 verkligen blockerar behandling).
 4. Testa kaskadradering (att kontoradering tar bort allt).
 
 ## Deployment
 
-1. Hosting-val (Vercel/annan) + sätta miljövariabler i prod.
-2. Domän + HTTPS.
+1. Hosting-val (Render) + sätta miljövariabler i prod.
+2. Domän + HTTPS (https://minvardtolk.se).
 3. Verifiera att inga hemliga nycklar läcker till klientbundeln.

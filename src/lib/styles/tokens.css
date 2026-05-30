@@ -1,0 +1,82 @@
+/* ===========================================================================
+   tokens.css – designtokens för Vårdtolken
+   ---------------------------------------------------------------------------
+   Estetiken är redaktionell men lugn: varmt papper, bläck, sparsam accent.
+   Förebilden är en tidskrift, men eftersom det här är en hälsoapp för oroliga
+   läsare finns två register:
+
+   - Redaktionellt register (hem, tomma vyer, marknadsföring): full dramatik –
+     stora Edict Display, kursiva ingresser, mono-etiketter, linjer.
+   - Lugnt register (översättningssvar, chatt): säkerhetspanelens ton – läsbar
+     Edict Text, gott radavstånd, nästan ingen ornamentik, accent sparsamt.
+
+   Färgsemantik:
+     terrakotta = värme/handling · salvia = lugn/trygghet · bläck-på-papper = allt annat
+   =========================================================================== */
+
+@import './typography.css';
+
+:root {
+  /* --- Papper / ytor ------------------------------------------------------ */
+  --bg:          #e7e3d8;   /* appbakgrund (lätt nedtonat papper) */
+  --surface:     #f4f1e9;   /* paneler/kort */
+  --surface-2:   #efece4;   /* svagt nedsänkt yta, resurslistor m.m. */
+  --hairline:    #ddd7c9;   /* tunna linjer */
+  --hairline-ink:#1f1d18;   /* kraftig redaktionell regel */
+
+  /* --- Bläck / text ------------------------------------------------------- */
+  --ink:         #1f1d18;   /* rubriker */
+  --text:        #2a2823;   /* brödtext */
+  --muted:       #8d887b;   /* eyebrows, kolofon, sekundärt */
+  --faint:       #b3ab97;   /* platshållare, ornament */
+
+  /* --- Accent: terrakotta (värme/handling) -------------------------------- */
+  --accent:        #de8466; /* fyllning, dekoration, ljus hover */
+  --accent-strong: #b86c50; /* kantlinjer, hover, fält */
+  --accent-ink:    #af5d43; /* accent-TEXT och länkar – klarar AA mot papper */
+  --accent-soft:   rgba(222, 132, 102, 0.16);
+  --on-accent:     #fbf7ef; /* text på fylld accent */
+
+  /* --- Salvia: endast lugnt/trygghetsläge --------------------------------- */
+  --calm:        #84996b;
+  --calm-ink:    #5f7048;   /* salvia-text, mörk nog för läsbarhet */
+  --calm-soft:   rgba(132, 153, 107, 0.16);
+
+  /* --- Fel/varning (formulärfel, inte medicinsk semantik) ----------------- */
+  --error:       #9a3b2e;
+  --error-soft:  #f4e3de;
+
+  /* --- Fokus (tillgänglighet) -------------------------------------------- */
+  --focus:       #af5d43;
+  --focus-ring:  0 0 0 3px rgba(175, 93, 67, 0.35);
+
+  /* --- Typskala ----------------------------------------------------------- */
+  --size-display: clamp(2.75rem, 6vw, 4.5rem); /* masthead */
+  --size-h1:      clamp(2rem, 4vw, 3rem);
+  --size-h2:      1.5rem;
+  --size-h3:      1.1875rem;
+  --size-lead:    1.25rem;     /* ingress, Edict Text 350 */
+  --size-body:    1.0625rem;   /* 17px brödtext */
+  --size-small:   0.9375rem;
+  --size-label:   0.6875rem;   /* eyebrow/mono, versaler + spärrning */
+
+  --leading-body: 1.7;
+  --leading-tight: 1.2;
+  --tracking-label: 0.22em;
+
+  /* --- Rum, form, djup ---------------------------------------------------- */
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  --radius:    14px;
+  --radius-sm: 4px;
+  --maxw:      62rem;
+  --measure:   34rem;   /* läsbredd för brödtext (~65 tecken) */
+
+  --shadow:    0 18px 50px -22px rgba(31, 29, 24, 0.30);
+  --shadow-sm: 0 8px 24px -16px rgba(31, 29, 24, 0.25);
+}

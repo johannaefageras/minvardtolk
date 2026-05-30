@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette & mood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:wght@500;700&family=Libre+Franklin:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#dedacd;font-family:"Libre Franklin",system-ui,sans-serif;padding:30px 26px 80px;color:#222;}
+  .head{max-width:1320px;margin:0 auto 24px;}
+  .head h1{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px;color:#5b574c;}
+  .head p{margin:0;font-size:17px;max-width:760px;color:#3a382f;line-height:1.5;}
+  .grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .card{border-radius:3px;overflow:hidden;cursor:pointer;transition:.15s;border:1px solid rgba(0,0,0,.12);}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.22);}
+  .card.selected{outline:3px solid #b5462f;outline-offset:-3px;}
+  .tag{display:flex;justify-content:space-between;align-items:baseline;padding:9px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;}
+  .stage{padding:40px 38px 44px;text-align:center;min-height:330px;display:flex;flex-direction:column;justify-content:center;}
+  .mast{font-family:"Playfair Display",serif;font-weight:500;font-size:30px;letter-spacing:.02em;}
+  .sub{font-size:9px;letter-spacing:.34em;text-transform:uppercase;margin:9px 0 26px;opacity:.55;}
+  .no{font-family:Spectral,serif;font-style:italic;font-size:13px;opacity:.55;margin-bottom:16px;}
+  .q{font-family:Spectral,serif;font-style:italic;font-size:22px;line-height:1.4;margin:0 auto 20px;max-width:84%;}
+  .a{font-family:Spectral,serif;font-weight:300;font-size:15px;line-height:1.75;max-width:90%;margin:0 auto;text-align:left;}
+  .name{font-size:10px;letter-spacing:.24em;text-transform:uppercase;margin-top:22px;}
+  .swatches{display:flex;gap:0;height:10px;}
+  .swatches span{flex:1;}
+  .foot{padding:13px 16px 16px;font-size:13px;line-height:1.45;}
+
+  /* B1 warm cream */
+  .b1{background:#f4efe3;color:#1f1c16;}
+  .b1 .tag{background:#ebe4d4;color:#8a8170;}
+  .b1 .name,.b1 .accent{color:#9c3a26;}
+  .b1 .foot{background:#ebe4d4;color:#6f6a5d;border-top:1px solid #d8d0bf;}
+
+  /* B2 gallery white + vermilion */
+  .b2{background:#fcfbf8;color:#111;}
+  .b2 .tag{background:#f1eee8;color:#999;}
+  .b2 .name,.b2 .accent{color:#e8412a;}
+  .b2 .foot{background:#f1eee8;color:#777;border-top:1px solid #e4e0d8;}
+
+  /* B3 monochrome ecru */
+  .b3{background:#efece4;color:#2a2823;}
+  .b3 .tag{background:#e6e2d8;color:#9a948ativ;color:#9a9486;}
+  .b3 .name,.b3 .accent{color:#2a2823;}
+  .b3 .foot{background:#e6e2d8;color:#73706a;border-top:1px solid #d6d1c5;}
+
+  /* B4 dark edition */
+  .b4{background:#141310;color:#ece6d6;}
+  .b4 .tag{background:#1e1c17;color:#8b8472;}
+  .b4 .name,.b4 .accent{color:#d98b3f;}
+  .b4 .foot{background:#1e1c17;color:#9a9588;border-top:1px solid #2c2922;}
+  @media(max-width:900px){.grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>Palette & mood · literary journal</h1>
+    <p>Samma layout, fyra stämningar. Vilken känsla vill du att <em>Rummet</em> ska andas? Klicka en (eller säg i terminalen).</p>
+  </div>
+  <div class="grid">
+
+    <div class="card b1" data-choice="b1" onclick="toggleSelect(this)">
+      <div class="swatches"><span style="background:#f4efe3"></span><span style="background:#1f1c16"></span><span style="background:#9c3a26"></span></div>
+      <div class="tag"><span>B1 — Varm gräddvit</span><span>tryckt · klassisk</span></div>
+      <div class="stage">
+        <div class="mast">Rummet</div>
+        <div class="sub">en tidskrift för frågor</div>
+        <div class="no">Nummer ett · Vår</div>
+        <div class="q accent">”Hur kokar man ägg?”</div>
+        <div class="a">Man frågar ej om ägget, utan om tiden; ty vattnet sjuder likt en hand som väntar — sex minuters mörker, och se: det stelnar.</div>
+        <div class="name">— Oraklet</div>
+      </div>
+      <div class="foot"><b>Varm gräddvit.</b> Papper, bläck, oxblod. Känns tryckt och tidlös. Mjukast.</div>
+    </div>
+
+    <div class="card b2" data-choice="b2" onclick="toggleSelect(this)">
+      <div class="swatches"><span style="background:#fcfbf8"></span><span style="background:#111"></span><span style="background:#e8412a"></span></div>
+      <div class="tag"><span>B2 — Gallerivit + vermilion</span><span>modemagasin</span></div>
+      <div class="stage">
+        <div class="mast">Rummet</div>
+        <div class="sub">en tidskrift för frågor</div>
+        <div class="no">Nummer ett · Vår</div>
+        <div class="q accent">”Hur kokar man ägg?”</div>
+        <div class="a">Man frågar ej om ägget, utan om tiden; ty vattnet sjuder likt en hand som väntar — sex minuters mörker, och se: det stelnar.</div>
+        <div class="name">— Oraklet</div>
+      </div>
+      <div class="foot"><b>Gallerivit + vermilion.</b> Nästan vitt, hård svart, en elektrisk röd. Skarpt, samtida, The Gentlewoman.</div>
+    </div>
+
+    <div class="card b3" data-choice="b3" onclick="toggleSelect(this)">
+      <div class="swatches"><span style="background:#efece4"></span><span style="background:#2a2823"></span><span style="background:#9a9486"></span></div>
+      <div class="tag"><span>B3 — Monokrom ecru</span><span>asketiskt</span></div>
+      <div class="stage">
+        <div class="mast">Rummet</div>
+        <div class="sub">en tidskrift för frågor</div>
+        <div class="no">Nummer ett · Vår</div>
+        <div class="q">”Hur kokar man ägg?”</div>
+        <div class="a">Man frågar ej om ägget, utan om tiden; ty vattnet sjuder likt en hand som väntar — sex minuters mörker, och se: det stelnar.</div>
+        <div class="name">— Oraklet</div>
+      </div>
+      <div class="foot"><b>Monokrom ecru.</b> Ingen accentfärg alls — bara bläck på ecru. All effekt i typografin. Mest stram.</div>
+    </div>
+
+    <div class="card b4" data-choice="b4" onclick="toggleSelect(this)">
+      <div class="swatches"><span style="background:#141310"></span><span style="background:#ece6d6"></span><span style="background:#d98b3f"></span></div>
+      <div class="tag"><span>B4 — Mörk utgåva</span><span>dramatiskt</span></div>
+      <div class="stage">
+        <div class="mast">Rummet</div>
+        <div class="sub">en tidskrift för frågor</div>
+        <div class="no">Nummer ett · Vår</div>
+        <div class="q accent">”Hur kokar man ägg?”</div>
+        <div class="a">Man frågar ej om ägget, utan om tiden; ty vattnet sjuder likt en hand som väntar — sex minuters mörker, och se: det stelnar.</div>
+        <div class="name">— Oraklet</div>
+      </div>
+      <div class="foot"><b>Mörk utgåva.</b> Bläcksvart botten, gräddtext, mässingsaccent. Teatralt, kvällsmässigt. Mest dramatiskt.</div>
+    </div>
+
+  </div>
+</body>
+</html>

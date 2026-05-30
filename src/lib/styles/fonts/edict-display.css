@@ -1,0 +1,109 @@
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-Thin.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-Thin.woff') format('woff'),
+    url('/fonts/EdictDisplay-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-ThinItalic.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-ThinItalic.woff') format('woff'),
+    url('/fonts/EdictDisplay-ThinItalic.ttf') format('truetype');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-Light.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-Light.woff') format('woff'),
+    url('/fonts/EdictDisplay-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-LightItalic.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-LightItalic.woff') format('woff'),
+    url('/fonts/EdictDisplay-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-Regular.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-Regular.woff') format('woff'),
+    url('/fonts/EdictDisplay-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-RegularItalic.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-RegularItalic.woff') format('woff'),
+    url('/fonts/EdictDisplay-RegularItalic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-Medium.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-Medium.woff') format('woff'),
+    url('/fonts/EdictDisplay-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-MediumItalic.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-MediumItalic.woff') format('woff'),
+    url('/fonts/EdictDisplay-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-Bold.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-Bold.woff') format('woff'),
+    url('/fonts/EdictDisplay-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Edict Display';
+  src:
+    url('/fonts/EdictDisplay-BoldItalic.woff2') format('woff2'),
+    url('/fonts/EdictDisplay-BoldItalic.woff') format('woff'),
+    url('/fonts/EdictDisplay-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}

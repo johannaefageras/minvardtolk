@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Libre+Franklin:wght@400;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=Archivo:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Caslon+Text:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#1a1a18; --paper:#f6f3ec; --rule:#cfc9bc; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#e7e3d8;color:var(--ink);font-family:Inter,system-ui,sans-serif;padding:32px 28px 80px;}
+  .head{max-width:1320px;margin:0 auto 26px;}
+  .head h1{font-family:Inter,sans-serif;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:#5b574c;}
+  .head p{margin:0;font-size:18px;max-width:760px;color:#3a382f;line-height:1.5;}
+  .grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .card{background:var(--paper);border:1px solid var(--rule);border-radius:3px;overflow:hidden;cursor:pointer;transition:.15s;box-shadow:0 1px 0 rgba(0,0,0,.04);}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.14);}
+  .card.selected{outline:3px solid #b5462f;outline-offset:-3px;}
+  .tag{display:flex;justify-content:space-between;align-items:baseline;padding:10px 16px;border-bottom:1px solid var(--rule);background:#efeadf;}
+  .tag .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#8a8576;}
+  .tag .n{font-size:12px;font-weight:600;color:#b5462f;}
+  .body{padding:26px 30px 30px;min-height:300px;}
+  .foot{padding:12px 16px 16px;border-top:1px solid var(--rule);font-size:13px;color:#6f6a5d;line-height:1.45;}
+
+  /* ---- A: BROADSHEET ---- */
+  .a-mast{font-family:"Playfair Display",serif;font-weight:900;font-size:38px;line-height:1;text-align:center;letter-spacing:-.01em;}
+  .a-rule{border:0;border-top:2px solid var(--ink);margin:10px 0 4px;}
+  .a-rule.thin{border-top:1px solid var(--ink);margin:4px 0 14px;}
+  .a-dateline{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6f6a5d;}
+  .a-q{font-family:"Playfair Display",serif;font-style:italic;font-size:20px;text-align:center;margin:16px 0 14px;}
+  .a-cols{column-count:2;column-gap:18px;font-family:"Source Serif 4",serif;font-size:12.5px;line-height:1.5;text-align:justify;}
+  .a-cols .drop::first-letter{font-family:"Playfair Display",serif;font-weight:900;font-size:34px;float:left;line-height:.8;padding:2px 6px 0 0;}
+  .a-byline{font-family:"Libre Franklin",sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:4px;}
+
+  /* ---- B: LITERARY JOURNAL ---- */
+  .b-body{text-align:center;}
+  .b-mast{font-family:"Playfair Display",serif;font-weight:500;font-size:34px;letter-spacing:.02em;}
+  .b-sub{font-family:"Libre Franklin",sans-serif;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#8a8576;margin:8px 0 30px;}
+  .b-no{font-family:"Spectral",serif;font-style:italic;font-size:14px;color:#8a8576;margin-bottom:18px;}
+  .b-q{font-family:"Spectral",serif;font-style:italic;font-size:23px;line-height:1.4;margin:0 auto 22px;max-width:80%;}
+  .b-a{font-family:"Spectral",serif;font-size:15px;line-height:1.7;max-width:88%;margin:0 auto;text-align:left;}
+  .b-name{font-family:"Libre Franklin",sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#b5462f;margin-top:20px;}
+
+  /* ---- C: SWISS / GRID ---- */
+  .c-body{font-family:Archivo,sans-serif;}
+  .c-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--ink);padding-bottom:8px;}
+  .c-mast{font-family:Archivo,sans-serif;font-weight:900;font-size:30px;letter-spacing:-.03em;line-height:.9;text-transform:uppercase;}
+  .c-meta{font-family:"Libre Franklin",sans-serif;font-size:9px;letter-spacing:.1em;text-transform:uppercase;text-align:right;color:#6f6a5d;line-height:1.5;}
+  .c-q{font-family:Archivo,sans-serif;font-weight:700;font-size:21px;line-height:1.1;margin:18px 0 2px;}
+  .c-num{font-family:"Libre Franklin",sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#b5462f;font-weight:700;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px;}
+  .c-a{font-family:"Libre Franklin",sans-serif;font-size:13px;line-height:1.55;margin-top:8px;}
+
+  /* ---- D: ACADEMIC PRESS ---- */
+  .d-body{font-family:"Libre Caslon Text",serif;}
+  .d-mast{text-align:center;font-family:"Libre Caslon Text",serif;font-size:15px;letter-spacing:.4em;text-transform:uppercase;}
+  .d-rule{border:0;border-top:1px solid var(--ink);margin:14px 0;}
+  .d-q{font-family:"Libre Caslon Text",serif;font-size:18px;text-align:center;font-style:italic;margin:18px 0;}
+  .d-sec{font-family:"Libre Caslon Text",serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:#8a8576;margin:22px 0 12px;}
+  .d-a{font-family:"Libre Caslon Text",serif;font-size:14px;line-height:1.65;text-align:justify;hyphens:auto;}
+  .d-fn{font-size:11px;color:#6f6a5d;border-top:1px solid var(--rule);margin-top:16px;padding-top:8px;font-style:italic;}
+  @media(max-width:900px){.grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>Editorial directions · välj en utgångspunkt</h1>
+    <p>Samma deadpan-idé i fyra olika editorial-idiom. Allt visar samma fråga — <em>“Hur kokar man ägg?”</em> — hållen blankt allvarligt av en röst. Klicka den som känns rätt (eller säg i terminalen).</p>
+  </div>
+  <div class="grid">
+
+    <!-- A -->
+    <div class="card" data-choice="a" onclick="toggleSelect(this)">
+      <div class="tag"><span class="k">A — Broadsheet</span><span class="n">dagstidning</span></div>
+      <div class="body">
+        <div class="a-mast">Rummet</div>
+        <hr class="a-rule"><hr class="a-rule thin">
+        <div class="a-dateline"><span>Torsdag 29 maj</span><span>Nr. 1 412</span><span>Pris: en fråga</span></div>
+        <div class="a-q">”Hur kokar man ägg?”</div>
+        <div class="a-byline">Rakt på sak rapporterar</div>
+        <div class="a-cols"><p class="drop">Vatten. Kokande. Ägg i. Sex minuter för löskokt, åtta för hårt. Ta upp. Spola kallt. Skala. Klart. Inga inledningar, ingen utfyllnad — kärnan står först och rapporten avslutas härmed utan vidare kommentar eller efterord.</p></div>
+      </div>
+      <div class="foot"><b>Broadsheet.</b> Masthead, datumrad, spalter, anfang. Allvaret i en riktig tidning — innehållet är skämtet.</div>
+    </div>
+
+    <!-- B -->
+    <div class="card" data-choice="b" onclick="toggleSelect(this)">
+      <div class="tag"><span class="k">B — Literary journal</span><span class="n">litterär tidskrift</span></div>
+      <div class="body b-body">
+        <div class="b-mast">RUMMET</div>
+        <div class="b-sub">en tidskrift för frågor</div>
+        <div class="b-no">Nummer ett · Vår</div>
+        <div class="b-q">”Hur kokar man ägg?”</div>
+        <div class="b-a">Man frågar ej om ägget, utan om tiden; ty vattnet sjuder likt en hand som väntar, och därunder ligger det vita löftet om ett gulnat hjärta — sex minuters mörker, och se: det stelnar.</div>
+        <div class="b-name">— Oraklet</div>
+      </div>
+      <div class="foot"><b>Literary journal.</b> Luftigt, centrerat, high-contrast serif. Paris Review-allvar; nästan parfymannons. Stillhet som container.</div>
+    </div>
+
+    <!-- C -->
+    <div class="card" data-choice="c" onclick="toggleSelect(this)">
+      <div class="tag"><span class="k">C — Swiss / grid</span><span class="n">modernt · rationellt</span></div>
+      <div class="body c-body">
+        <div class="c-top">
+          <div class="c-mast">Rummet</div>
+          <div class="c-meta">Index 01<br>Fråga 0001<br>Röst 14 / 40</div>
+        </div>
+        <div class="c-q">Hur kokar man ägg?</div>
+        <div class="c-num">Svar — Pragmatiskt</div>
+        <div class="c-a">Nästa steg: koka vatten. Lägg i ägg. Sätt timer 7:00. Ät. Frågan om perfektion är inte din att lösa nu — bara dessa fyra rader, ännu inte gjorda.</div>
+      </div>
+      <div class="foot"><b>Swiss.</b> Strikt grid, grotesk sans, numrering, hårda linjer. Kallt, samtida, designmedvetet. Allvaret = system.</div>
+    </div>
+
+    <!-- D -->
+    <div class="card" data-choice="d" onclick="toggleSelect(this)">
+      <div class="tag"><span class="k">D — Academic press</span><span class="n">akademiskt förlag</span></div>
+      <div class="body d-body">
+        <div class="d-mast">Rummet</div>
+        <hr class="d-rule">
+        <div class="d-q">”Hur kokar man ägg?”</div>
+        <div class="d-sec">§ ett svar</div>
+        <div class="d-a">Begreppet ”ägg” måste först preciseras. Förutsatt hönsägg av medelstorlek vid havsnivå¹ gäller: nedsänkning i sjudande vatten under sex till nio minuter. Resultatet beror, som alltid, på hur man definierar ”kokt”.</div>
+        <div class="d-fn">¹ Vid högre höjd sjunker kokpunkten; forskningsläget är komplext. — Akademiskt</div>
+      </div>
+      <div class="foot"><b>Academic press.</b> Boklik old-style serif, småkapitäler, fotnoter, paragraftecken. Universitetsförlagets tyngd.</div>
+    </div>
+
+  </div>
+</body>
+</html>

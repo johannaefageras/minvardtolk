@@ -61,6 +61,7 @@
     "@sveltejs/adapter-node": "^5.2.0",
     "@sveltejs/kit": "^2.8.0",
     "@sveltejs/vite-plugin-svelte": "^4.0.0",
+    "@types/node": "^20.0.0",
     "svelte": "^5.1.0",
     "svelte-check": "^4.0.0",
     "typescript": "^5.6.0",
@@ -94,7 +95,8 @@ export default config;
 - [ ] **Step 3: Create `vite.config.ts`**
 
 ```ts
-import { sveltekit } from '@sveltejs/vite-plugin-svelte';
+/// <reference types="vitest" />
+import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -226,6 +228,17 @@ Expected: file copied verbatim. It sets `event.locals.supabase` + `event.locals.
 
 Run: `npm run check`
 Expected: `hooks.server.ts` and `supabase.ts` type-check against `App.Locals`. No errors from these two files.
+
+> **Deviation recorded during execution:**
+> - `$env/static/public` produces no exports without a `.env`, so a gitignored
+>   local `.env` was created with placeholder PUBLIC values (the user replaces
+>   them with real EU Supabase credentials). Without it, both `check` and
+>   `vite build` fail.
+> - `hooks.server.ts` had an implicit-`any` strict-mode error in its `setAll`
+>   cookie callback. Fixed (not preserved) by importing `type CookieOptions`
+>   from `@supabase/ssr` and annotating the parameter
+>   `(cookiesToSet: { name: string; value: string; options: CookieOptions }[])`.
+>   Runtime behavior unchanged.
 
 ---
 

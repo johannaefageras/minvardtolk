@@ -1,0 +1,93 @@
+/* ===========================================================================
+   app.css – global bas för Vårdtolken
+   ---------------------------------------------------------------------------
+   Importerar designtokens (som i sin tur importerar typsnitten) och sätter
+   grundläggande element- och typografistilar. Återanvändbara redaktionella
+   primitiver (.eyebrow, .ref, .rule, .lead) bor här; vy-specifik layout bor i
+   respektive route.
+   =========================================================================== */
+
+@import './lib/styles/tokens.css';
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-weight: var(--text-regular);
+  font-size: var(--size-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* --- Rubriker: Edict Display ---------------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: var(--leading-tight);
+  margin: 0 0 var(--space-3);
+}
+h1 { font-size: var(--size-h1); font-weight: var(--text-medium); letter-spacing: 0.005em; }
+h2 { font-size: var(--size-h2); font-weight: var(--text-medium); }
+h3 { font-size: var(--size-h3); font-weight: var(--text-medium); }
+
+/* --- Brödtext: Edict Text ------------------------------------------------- */
+p { margin: 0 0 var(--space-3); max-width: var(--measure); }
+
+a {
+  color: var(--accent-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+a:hover { color: var(--accent-strong); }
+
+::selection { background: var(--accent-soft); }
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+/* ===========================================================================
+   Återanvändbara primitiver
+   =========================================================================== */
+
+/* Ordetikett / eyebrow – GT Pressura, versaler, spärrad */
+.eyebrow {
+  font-family: var(--font-label);
+  font-weight: var(--text-medium);
+  font-size: var(--size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Dokumentreferens – GT Pressura Mono, för datum/nummer/kolofon */
+.ref {
+  font-family: var(--font-mono);
+  font-weight: var(--text-regular);
+  font-size: var(--size-label);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ingress – stor, lätt Edict Text */
+.lead {
+  font-family: var(--font-text);
+  font-weight: var(--text-text);
+  font-size: var(--size-lead);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: var(--measure);
+}
+
+/* Redaktionella linjer */
+.rule      { border: 0; border-top: 1px solid var(--hairline); margin: var(--space-4) 0; }
+.rule--ink { border-top: 2px solid var(--hairline-ink); margin: var(--space-3) 0 0; }
+.rule--hair{ border-top: 1px solid var(--hairline-ink); margin: 3px 0 var(--space-4); }

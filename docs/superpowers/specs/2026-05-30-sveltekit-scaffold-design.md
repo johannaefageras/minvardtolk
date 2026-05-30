@@ -183,6 +183,12 @@ Supabase-klienten mockas — rena logiktester, ingen live-DB.
 - Hårdning av förälder/barn-ägarskap i RLS (chattabellerna) — flaggas som nästa
   säkerhetsuppgift, fixas inte här.
 - Översättnings-/chatt-endpoints och Anthropic-SDK-koppling.
+- `handle_new_user` litar på `raw_user_meta_data` för samtycke. Ett direkt
+  anon-key-`signUp` kan själv sätta `consent: 'true'` / godtycklig
+  `policy_version` och kringgå kryssrutan. Påverkar bara anroparens egen
+  profilrad, så accepterat för denna leverans. Framtida hårdning: låt triggern
+  ignorera klientens `policy_version` och/eller verifiera samtycke server-side
+  efter signUp. (Noterat i Task 6-granskningen.)
 
 Roten `/` får en minimal platshållare som redirectar till `/auth`; den riktiga
 landningssidan är framtida arbete.
