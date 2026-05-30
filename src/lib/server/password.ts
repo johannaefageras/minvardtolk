@@ -15,7 +15,8 @@ export function validatePasswordChange(input: {
   if (!input.currentPassword.trim()) {
     return { ok: false, error: 'Fyll i ditt nuvarande lösenord.' };
   }
-  if (input.newPassword.length < MIN_PASSWORD_LENGTH) {
+  // Längdkrav + avvisa rena blanksteg (8 mellanslag uppfyller annars längden).
+  if (input.newPassword.length < MIN_PASSWORD_LENGTH || input.newPassword.trim() === '') {
     return { ok: false, error: `Det nya lösenordet behöver vara minst ${MIN_PASSWORD_LENGTH} tecken.` };
   }
   if (input.newPassword !== input.confirmPassword) {

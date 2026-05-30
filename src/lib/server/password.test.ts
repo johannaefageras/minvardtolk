@@ -20,6 +20,15 @@ describe('validatePasswordChange', () => {
     expect(r.ok).toBe(false);
   });
 
+  it('rejects an all-whitespace new password that meets the length', () => {
+    const r = validatePasswordChange({
+      currentPassword: 'old',
+      newPassword: '        ',
+      confirmPassword: '        '
+    });
+    expect(r.ok).toBe(false);
+  });
+
   it('rejects when new and confirm differ', () => {
     const r = validatePasswordChange({
       currentPassword: 'old',
