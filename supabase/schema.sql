@@ -27,6 +27,7 @@
 create table public.profiles (
   user_id                uuid        primary key references auth.users (id) on delete cascade,
   display_name           text,
+  pronoun                text,
 
   -- Samtyckesspårning. consent_given_at = null betyder att samtycke inte givits
   -- ännu – appen bör då inte tillåta att hälsodata behandlas eller sparas.
